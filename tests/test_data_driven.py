@@ -1,14 +1,18 @@
 import pytest
 from playwright.sync_api import expect
 from pages.login_page import LoginPage
+from utils.json_reader import load_users
 
+# Load users from JSON
 users = [
-    ("standard_user", "secret_sauce", True),
-    ("problem_user", "secret_sauce", True),
-    ("performance_glitch_user", "secret_sauce", True),
-    ("visual_user", "secret_sauce", True),
-    ("locked_out_user", "secret_sauce", False),
+    (
+        user["username"],
+        user["password"],
+        user["should_login"]
+    )
+    for user in load_users()
 ]
+
 
 @pytest.mark.parametrize("username,password,should_login", users)
 def test_login(page, username, password, should_login):
