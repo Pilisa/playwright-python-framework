@@ -1,7 +1,6 @@
-def test_response_validation(playwright):
-    request = playwright.request.new_context()
+def test_response_validation(api_request):
 
-    response = request.get(
+    response = api_request.get(
         "https://jsonplaceholder.typicode.com/users/1"
     )
 
@@ -19,5 +18,3 @@ def test_response_validation(playwright):
     assert data["name"] == "Leanne Graham"
     assert data["username"] == "Bret"
     assert data["email"] == "Sincere@april.biz"
-
-    request.dispose()
